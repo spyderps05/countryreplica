@@ -1,0 +1,98 @@
+[
+  {
+    "id": "osm-pakistan",
+    "name": "OpenStreetMap Pakistan extract",
+    "provider": "Geofabrik / OpenStreetMap contributors",
+    "category": "basemap",
+    "docs": "https://download.geofabrik.de/asia/pakistan.html",
+    "endpoint": "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf",
+    "dataType": "OSM PBF: roads, land use, rail, parks, trees, place names",
+    "coverage": "Pakistan, clipped to Islamabad–Rawalpindi bounds at bake",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "n/a (offline bake)",
+    "updateFrequency": "daily extract; rebake to refresh",
+    "observedLatency": null,
+    "license": "ODbL 1.0; credit © OpenStreetMap contributors",
+    "class": "static",
+    "status": "baked",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "Geofabrik asia/pakistan-latest.osm.pbf listed and used as bake.json osm"
+    },
+    "limitations": "Building heights sparse; many residential blocks need style estimates.",
+    "adapter": null
+  },
+  {
+    "id": "overture-buildings-water",
+    "name": "Overture Maps buildings and water",
+    "provider": "Overture Maps Foundation",
+    "docs": "https://overturemaps.org/",
+    "endpoint": "s3://overturemaps-us-west-2/release/",
+    "category": "basemap",
+    "dataType": "Parquet footprints with height/floors; water polygons",
+    "coverage": "Global; clipped to city bounds",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "n/a (offline bake)",
+    "updateFrequency": "monthly releases",
+    "observedLatency": null,
+    "license": "ODbL / CDLA Permissive mix per theme; attribution required",
+    "class": "static",
+    "status": "baked",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "World bake fetch_overture.py covers Islamabad bounds"
+    },
+    "limitations": "Heights incomplete; no survey-grade meshes. Google Open Buildings 2.5D is a documented future height enricher (CC BY / ODbL).",
+    "adapter": null
+  },
+  {
+    "id": "terrarium-dem",
+    "name": "Terrarium elevation (Mapzen / AWS)",
+    "provider": "Mapzen Terrarium via AWS Open Data",
+    "docs": "https://github.com/tilezen/joerd/blob/master/docs/formats.md",
+    "endpoint": "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png",
+    "category": "terrain",
+    "dataType": "PNG elevation tiles → 10 m DTM",
+    "coverage": "Global including Margalla Hills and twin cities",
+    "auth": "none",
+    "pricing": "free",
+    "rateLimit": "n/a (offline bake)",
+    "updateFrequency": "static tileset",
+    "observedLatency": null,
+    "license": "Open; attribution for Mapzen / AWS Open Data",
+    "class": "static",
+    "status": "baked",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "fill_dtm.py uses Terrarium z13 worldwide; substitutes for missing Pakistan LiDAR / Copernicus GLO-30 custom clip"
+    },
+    "limitations": "~30 m source class; no tree canopy LiDAR. Copernicus DEM GLO-30 is an alternative national DEM if a custom DTM path is added later.",
+    "adapter": null
+  },
+  {
+    "id": "pakbus-gtfs",
+    "name": "PakBus static GTFS (Islamabad / Rawalpindi routes)",
+    "provider": "PakBus (aggregates CDA, PITB and others)",
+    "docs": "https://pakbus.app/data",
+    "endpoint": "https://pakbus.app/gtfs/pakbus.zip",
+    "category": "transit",
+    "dataType": "GTFS schedule zip; route shapes and stops",
+    "coverage": "49 Pakistan city networks; bake clips to bounds",
+    "auth": "none for download",
+    "pricing": "free for non-commercial use; commercial needs PakBus permission",
+    "rateLimit": "n/a (offline bake)",
+    "updateFrequency": "PakBus republishes periodically",
+    "observedLatency": null,
+    "license": "PakBus non-commercial terms at pakbus.app/data; obtain permission before revenue use",
+    "class": "static",
+    "status": "baked",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "Mobility Database mdb-3638; zip listed at pakbus.app/gtfs/pakbus.zip"
+    },
+    "limitations": "National zip; only routes intersecting bounds are drawn. No live vehicle positions in this feed.",
+    "adapter": null
+  }
+]

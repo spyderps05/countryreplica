@@ -2,7 +2,7 @@
 import sys, os, io, math, numpy as np, requests, concurrent.futures as cf
 from PIL import Image
 from scipy import ndimage
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import *
 
 R = sys.argv[1]

@@ -1,11 +1,11 @@
 """Distance-to-land field for the sea shader (uint8, 0..1800 m)."""
-import sys, gzip, struct, numpy as np, duckdb, shapely
+import os, sys, gzip, struct, numpy as np, duckdb, shapely
 from rasterio.features import rasterize
 from rasterio.transform import Affine
 from scipy import ndimage
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import *
-GEO, OUT = sys.argv[1], sys.argv[2]
+GEO, OUT = os.path.abspath(sys.argv[1]).replace('\\', '/'), os.path.abspath(sys.argv[2]).replace('\\', '/')
 rows = duckdb.connect().execute(f"select wkb from '{GEO}/overture/water.parquet' where subtype='ocean'").fetchall()
 oc = [to_local(shapely.from_wkb(bytes(r[0]))) for r in rows]
 R = 25; x0, n1, w, h = GX0, (TY1 + 1) * TILE, int((GW - 1) * CELL / R), int((GH - 1) * CELL / R)

@@ -1,7 +1,7 @@
 """OSM PBF -> pickled layers in local metres for the city."""
-import sys, pickle, osmium, shapely, numpy as np, time
+import sys, os, pickle, osmium, shapely, numpy as np, time
 from shapely import wkb
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import *
 pbf, out = sys.argv[1], sys.argv[2]
 fab = osmium.geom.WKBFactory()

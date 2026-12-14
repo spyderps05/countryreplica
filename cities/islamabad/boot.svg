@@ -1,0 +1,5 @@
+<svg viewBox="0 0 560 150" aria-hidden="true">
+  <path class="ghost" pathLength="1" d="M0 128H560"/>
+  <path class="ink" pathLength="1" d="M0 118 C40 70 80 55 120 62 C160 40 200 28 240 48 C280 22 320 18 360 42 C400 30 440 48 480 70 C510 85 535 100 560 110 L560 128 H0 Z"/>
+  <path class="sea" d="M70 136q12-4 24 0t24 0M180 139q12-4 24 0t24 0 24 0M340 136q12-4 24 0t24 0M460 139q12-4 24 0t24 0"/>
+</svg>

@@ -8,12 +8,25 @@ set -e
 : "${ROOT:?run this with: npm run bake}"; cd "$ROOT"; B=tools/bake; C=cities/$CITY
 mkdir -p "$G/osm" "$G/overture" "$G/ras" "$G/misc" "$OUT" "$ROOT/data"
 V=$ROOT/.geo/venv-world
-[ -x "$V/bin/python" ] || { uv venv -q --python 3.12 "$V"; uv pip install -q --python "$V/bin/python" -r $B/requirements.txt; }
-PY=$V/bin/python
+# Unix venv: bin/python. Windows (uv): Scripts/python.exe.
+py_of() {
+  if [ -x "$1/bin/python" ]; then echo "$1/bin/python"
+  elif [ -f "$1/Scripts/python.exe" ]; then echo "$1/Scripts/python.exe"
+  else return 1
+  fi
+}
+if ! PY=$(py_of "$V"); then
+  uv venv -q --python 3.12 "$V"
+  PY=$(py_of "$V") || { echo "uv venv created but no python under $V"; exit 1; }
+  uv pip install -q --python "$PY" -r $B/requirements.txt
+fi
+"$PY" -c "import numpy" 2>/dev/null || uv pip install -q --python "$PY" -r $B/requirements.txt
 [ -f "$C/bake.json" ] || { echo "$C/bake.json is missing: it names the OpenStreetMap extract to build from (see docs/NEW_CITY.md)"; exit 1; }
 cfg() { "$PY" -c "import json,sys; v=json.load(open('$C/bake.json')).get(sys.argv[1]); print('\n'.join(v) if isinstance(v,list) else (v or ''))" "$1"; }
-get() { [ -s "$2" ] || { echo "downloading $1"; curl -fSL --retry 3 -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
-OSM=$(cfg osm); [ -n "$OSM" ] || { echo "$C/bake.json needs \"osm\": the address of an .osm.pbf extract that covers the place (download.geofabrik.de lists them)"; exit 1; }
+# Prefer curl.exe on Windows/Git Bash (MSYS curl can reject some https URLs).
+if command -v curl.exe >/dev/null 2>&1; then CURL=curl.exe; else CURL=curl; fi
+get() { [ -s "$2" ] || { echo "downloading $1"; "$CURL" -fSL --retry 3 -o "$2.part" "$1" && mv "$2.part" "$2"; }; }
+OSM=$(cfg osm); [ -n "$OSM" ] || { echo "$C/bake.json needs an osm URL for a .osm.pbf extract (download.geofabrik.de)"; exit 1; }
 get "$OSM" "$G/osm/region.osm.pbf"
 i=0; cfg gtfs | while read -r u; do [ -n "$u" ] || continue; get "$u" "$G/misc/gtfs_$i.zip" || echo "could not fetch $u; its lines will be missing"; i=$((i + 1)); done
 [ -s "$G/overture/water.parquet" ] || "$PY" $B/fetch_overture.py "$G/overture"

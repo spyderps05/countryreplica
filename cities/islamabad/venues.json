@@ -1,0 +1,31 @@
+{
+  "note": "Curated venues for Islamabad and Rawalpindi. Positions are approximate OpenStreetMap centres (© OpenStreetMap contributors, ODbL). Capacities are approximate published figures.",
+  "checked": "2026-04-13",
+  "columns": ["key", "name", "kind", "capacity (0 = not applicable or unknown)", "lat", "lon", "name aliases, | separated", "street address", "town code"],
+  "towns": { "I": "islamabad", "R": "rawalpindi" },
+  "defaultTown": "islamabad",
+  "named": ["islamabad", "rawalpindi", "pindi"],
+  "abbr": [],
+  "venues": [
+    ["faisal-mosque", "Faisal Mosque", "monument", 300000, 33.729484, 72.974472, "faisal mosque|shah faisal mosque", "", "I"],
+    ["pakistan-monument", "Pakistan Monument", "monument", 5000, 33.6932, 73.0689, "pakistan monument|national monument", "", "I"],
+    ["parliament-house", "Parliament House", "convention center", 2000, 33.735, 73.0935, "parliament house|national assembly|pak secretariat", "", "I"],
+    ["supreme-court", "Supreme Court of Pakistan", "convention center", 800, 33.7275, 73.0986, "supreme court|supreme court of pakistan", "", "I"],
+    ["aiwan-e-sadr", "Aiwan-e-Sadr", "convention center", 500, 33.7367, 73.092, "aiwan e sadr|president house|presidential palace", "", "I"],
+    ["pm-house", "Prime Minister House", "convention center", 400, 33.7278, 73.0917, "prime minister house|pm house", "", "I"],
+    ["centaurus", "The Centaurus", "arena", 20000, 33.7075, 73.0497, "centaurus|the centaurus|centaurus mall", "", "I"],
+    ["rawalpindi-cricket", "Rawalpindi Cricket Stadium", "stadium", 15000, 33.6512, 73.0755, "rawalpindi cricket stadium|pindi stadium|rawalpindi stadium", "", "R"],
+    ["jinnah-convention", "Jinnah Convention Centre", "convention center", 3000, 33.7015, 73.0758, "jinnah convention centre|jinnah convention center", "", "I"],
+    ["lok-virsa", "Lok Virsa Museum", "museum", 1500, 33.6905, 73.0705, "lok virsa|lok virsa museum", "", "I"],
+    ["pnca", "Pakistan National Council of the Arts", "theater", 1200, 33.707, 73.078, "pnca|pakistan national council of the arts", "", "I"],
+    ["daman-e-koh", "Daman-e-Koh", "park", 8000, 33.7392, 73.0554, "daman e koh|damane koh", "", "I"],
+    ["lake-view-park", "Lake View Park", "park", 10000, 33.715, 73.13, "lake view park|rawal lake park", "", "I"],
+    ["saidpur", "Saidpur Village", "plaza", 2000, 33.745, 73.065, "saidpur|saidpur village", "", "I"],
+    ["qau", "Quaid-i-Azam University", "campus", 15000, 33.747, 73.138, "quaid i azam university|qau", "", "I"],
+    ["nust", "NUST H-12", "campus", 12000, 33.642, 72.986, "nust|national university of sciences and technology", "", "I"],
+    ["opis", "Islamabad International Airport", "convention center", 0, 33.549, 72.8257, "islamabad international|opis|isb airport", "", "I"],
+    ["giga-mall", "Giga Mall", "arena", 15000, 33.5605, 73.1305, "giga mall|world trade center islamabad", "", "R"],
+    ["saddar", "Saddar Bazaar", "plaza", 25000, 33.595, 73.055, "saddar|saddar bazaar|saddar rawalpindi", "", "R"],
+    ["ayub-park", "Ayub National Park", "park", 20000, 33.57, 73.08, "ayub park|ayub national park", "", "R"]
+  ]
+}

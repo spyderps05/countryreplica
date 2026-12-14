@@ -1,5 +1,7 @@
 # Living DC
 
+Pakistan city packs (Islamabad first): see [PAKISTAN.md](PAKISTAN.md). `CITY=islamabad npm run dev`. Do not bake the Islamabad tiles inside Cursor (OOM); use `tools/bake-islamabad.ps1` in an external terminal.
+
 **Live at [https://living-dc.fly.dev](https://living-dc.fly.dev)**
 
 Not affiliated with or endorsed by WMATA or the District of Columbia. Not for navigation.

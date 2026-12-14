@@ -1,0 +1,50 @@
+[
+  {
+    "id": "cda-gtfsrt",
+    "name": "CDA feeder bus GTFS-realtime (sought)",
+    "provider": "Capital Development Authority / Kentkart",
+    "category": "transit",
+    "docs": "https://www.cda.gov.pk/cdaTransitMap",
+    "endpoint": null,
+    "dataType": "GTFS-realtime VehiclePositions (expected)",
+    "coverage": "Islamabad CDA feeder network; live on Google Maps as of Dec 2025",
+    "auth": "operator API; public URL not published",
+    "pricing": "unknown",
+    "rateLimit": "unknown",
+    "updateFrequency": "seconds when live",
+    "observedLatency": null,
+    "license": "Unknown until CDA/Kentkart publish terms and a public endpoint",
+    "class": "live",
+    "status": "unavailable",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "Live buses visible in Google Maps for Islamabad feeders; PakBus explicitly does not publish live vehicle data; no public VehiclePositions URL found"
+    },
+    "limitations": "Request a public HTTPS GTFS-RT URL from CDA/CMTW or Kentkart. Until then city.json has no transit[] live agencies; only baked PakBus shapes.",
+    "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+  },
+  {
+    "id": "metrobus-red-gtfsrt",
+    "name": "Islamabad–Rawalpindi Metrobus Red Line realtime",
+    "provider": "Punjab Masstransit / CDA (operator TBD)",
+    "category": "transit",
+    "docs": "https://pakbus.app/cities/rawalpindi",
+    "endpoint": null,
+    "dataType": "GTFS-realtime VehiclePositions (sought)",
+    "coverage": "Metrobus Red Line corridor",
+    "auth": "unknown",
+    "pricing": "unknown",
+    "rateLimit": "unknown",
+    "updateFrequency": "unknown",
+    "observedLatency": null,
+    "license": "Unknown",
+    "class": "live",
+    "status": "unavailable",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "No public GTFS-RT found; OSM relations exist for shapes"
+    },
+    "limitations": "Static line geometry from PakBus/OSM only until a public feed appears.",
+    "adapter": "server/src/adapters/transit/gtfs-rt.ts"
+  }
+]

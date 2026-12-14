@@ -134,7 +134,14 @@ export interface City {
   /** where the code is, for the About panel */
   repo?: string;
   /** who made this city's site: shown as "by <name>" under the title and in About, linked when there is a `url` */
-  by?: { name: string; url?: string };
+  by?: {
+    name: string;
+    url?: string;
+    /** optional mark served from the city's static folder, e.g. "/spyder-monogram.svg" */
+    mark?: string;
+    /** parent organisation shown as "an initiative of <name>" when set */
+    of?: { name: string; url?: string };
+  };
   /** the address this city is published at. The signup form is shown only there (and on localhost), so a copy elsewhere does not carry it. */
   home?: string;
   /**
@@ -240,7 +247,11 @@ export function check(c: any, id: string): City {
   try { new Intl.DateTimeFormat('en', { timeZone: c.tz }); } catch { bad(`"tz" is not a time zone name: ${c.tz}`); }
   if (!c.view?.open || !['x', 'z', 'dist', 'az', 'tilt'].every((k) => typeof c.view.open[k] === 'number')) bad('"view.open" needs x, z, dist, az and tilt');
   const web = (v: unknown) => { try { return typeof v === 'string' && new URL(v).protocol === 'https:'; } catch { return false; } };
-  if (c.by !== undefined && (typeof c.by?.name !== 'string' || !c.by.name || (c.by.url !== undefined && !web(c.by.url)))) bad('"by" needs a name, and its "url" must be an https address');
+  if (c.by !== undefined) {
+    if (typeof c.by?.name !== 'string' || !c.by.name || (c.by.url !== undefined && !web(c.by.url))) bad('"by" needs a name, and its "url" must be an https address');
+    if (c.by.mark !== undefined && (typeof c.by.mark !== 'string' || !c.by.mark.startsWith('/'))) bad('"by.mark" must be a root-relative path');
+    if (c.by.of !== undefined && (typeof c.by.of?.name !== 'string' || !c.by.of.name || (c.by.of.url !== undefined && !web(c.by.of.url)))) bad('"by.of" needs a name, and its "url" must be an https address');
+  }
   if (c.home !== undefined && !web(c.home)) bad('"home" must be an https address');
   if (c.repo !== undefined && !web(c.repo)) bad('"repo" must be an https address');
   const n = c.newsletter;

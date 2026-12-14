@@ -1,0 +1,132 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0d0b;
+      font-family: "Archivo", sans-serif;
+    }
+    .c03-part {
+      position: absolute;
+      inset: 0;
+    }
+    .c03-full-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .c03-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(15, 13, 11, 0.88) 0%,
+        rgba(15, 13, 11, 0.16) 38%,
+        rgba(15, 13, 11, 0) 65%
+      );
+      pointer-events: none;
+    }
+    .c03-bar {
+      position: absolute;
+      left: 112px;
+      bottom: 112px;
+      background: rgba(15, 13, 11, 0.92);
+      border-left: 4px solid #ea8a3c;
+      padding: 28px 38px;
+      max-width: 1140px;
+    }
+    .c03-coord {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #ea8a3c;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .c03-h2 {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f5eee4;
+      line-height: 1.05;
+    }
+    .c03-desc {
+      margin-top: 12px;
+      font-size: 28px;
+      color: rgba(245, 238, 228, 0.82);
+    }
+  </style>
+
+  <div id="root" data-composition-id="c03-urban-corridors" data-width="1920" data-height="1080">
+    <!-- Part A: Commercial Spine -->
+    <div id="c03-part-a" class="c03-part">
+      <video
+        id="c03-vid-a"
+        class="clip c03-full-vid"
+        src="assets/footage/clip_monument_bluearea.mp4"
+        data-start="0"
+        data-duration="5.2"
+        muted
+        playsinline
+      ></video>
+      <div class="c03-scrim" data-layout-ignore></div>
+      <div id="c03-bar-a" class="clip c03-bar" data-start="0" data-duration="5.1">
+        <div class="c03-coord">33.708° N · 73.050° E · COMMERCIAL CORE</div>
+        <h2 class="c03-h2">Blue Area &amp; High-Rise Spine</h2>
+        <div class="c03-desc">Calibrated building elevation, shadow geometry &amp; arterial corridors</div>
+      </div>
+    </div>
+
+    <!-- Part B: Master-Planned Sector Grid -->
+    <div id="c03-part-b" class="c03-part">
+      <video
+        id="c03-vid-b"
+        class="clip c03-full-vid"
+        src="assets/footage/clip_hero_overview.mp4"
+        data-start="4.85"
+        data-duration="5.15"
+        data-media-start="0.8"
+        data-hf-media-start-basis="local"
+        muted
+        playsinline
+      ></video>
+      <div class="c03-scrim" data-layout-ignore></div>
+      <div id="c03-bar-b" class="clip c03-bar" data-start="4.9" data-duration="5.1">
+        <div class="c03-coord">33.694° N · 73.065° E · SECTOR GEOMETRY</div>
+        <h2 class="c03-h2">Master-Planned Urban Grid</h2>
+        <div class="c03-desc">Every sector, interchange &amp; green belt in one continuous 3D world</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c03-bar-a", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.15);
+
+    // Simultaneous lockstep whip transition (zero gap)
+    tl.fromTo("#c03-part-a", { x: 0 }, { x: -1920, duration: 0.32, ease: "power2.inOut" }, 4.85);
+    tl.fromTo("#c03-part-b", { x: 1920 }, { x: 0, duration: 0.32, ease: "power2.inOut" }, 4.85);
+    tl.fromTo("#c03-bar-b", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 5.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["c03-urban-corridors"] = tl;
+  </script>
+</template>

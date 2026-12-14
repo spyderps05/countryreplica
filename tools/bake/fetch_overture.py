@@ -6,7 +6,7 @@ that misses the frame once produced a bake with no buildings and no error.
 OVERTURE_RELEASE pins the release (2026-11-18.0). Without it, the newest release is used and a later
 bake will not match. Extensions install from https://extensions.duckdb.org, never the default http host."""
 import os, sys, re, urllib.request, duckdb
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import S, W, N, E
 from duckext import install_https
 out = sys.argv[1]

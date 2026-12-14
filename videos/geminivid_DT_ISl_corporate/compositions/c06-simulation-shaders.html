@@ -1,0 +1,146 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0d0b;
+      font-family: "Archivo", sans-serif;
+    }
+    .c06-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .c06-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    #c06-scanbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 1080px;
+      background: #ea8a3c;
+      z-index: 20;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .c06-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(15, 13, 11, 0.86) 0%,
+        rgba(15, 13, 11, 0.08) 32%,
+        rgba(15, 13, 11, 0) 60%
+      );
+      z-index: 25;
+      pointer-events: none;
+    }
+    .c06-badge {
+      position: absolute;
+      left: 112px;
+      top: 96px;
+      z-index: 30;
+      background: rgba(15, 13, 11, 0.92);
+      color: #ea8a3c;
+      border-left: 4px solid #ea8a3c;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      padding: 14px 26px;
+    }
+    .c06-footer {
+      position: absolute;
+      left: 112px;
+      bottom: 96px;
+      z-index: 30;
+      background: rgba(15, 13, 11, 0.92);
+      border-left: 4px solid #f5eee4;
+      padding: 20px 32px;
+    }
+    .c06-footer h2 {
+      font-size: 56px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f5eee4;
+      line-height: 1.08;
+    }
+    .c06-footer h2 span {
+      color: #ea8a3c;
+    }
+  </style>
+
+  <div id="root" data-composition-id="c06-simulation-shaders" data-width="1920" data-height="1080">
+    <div id="c06-w1" class="c06-layer" style="z-index: 1">
+      <video id="c06-v1" class="clip c06-vid" src="assets/footage/clip_weather_summer.mp4" data-start="0" data-duration="3.0" muted playsinline></video>
+    </div>
+    <div id="c06-w2" class="c06-layer" style="z-index: 2">
+      <video id="c06-v2" class="clip c06-vid" src="assets/footage/clip_weather_rain.mp4" data-start="2.4" data-duration="3.5" data-hf-media-start-basis="local" muted playsinline></video>
+    </div>
+    <div id="c06-w3" class="c06-layer" style="z-index: 3">
+      <video id="c06-v3" class="clip c06-vid" src="assets/footage/clip_weather_fog.mp4" data-start="5.2" data-duration="3.5" data-hf-media-start-basis="local" muted playsinline></video>
+    </div>
+    <div id="c06-w4" class="c06-layer" style="z-index: 4">
+      <video id="c06-v4" class="clip c06-vid" src="assets/footage/clip_wireframe_mode.mp4" data-start="7.9" data-duration="3.1" data-hf-media-start-basis="local" muted playsinline></video>
+    </div>
+
+    <div id="c06-scanbar" data-layout-ignore></div>
+    <div class="c06-scrim" data-layout-ignore></div>
+
+    <div id="c06-b1" class="clip c06-badge" data-start="0" data-duration="2.6">CLEAR DAYLIGHT · BASELINE RENDER</div>
+    <div id="c06-b2" class="clip c06-badge" data-start="2.6" data-duration="2.8">MONSOON SIMULATION · WET SURFACE SHADER</div>
+    <div id="c06-b3" class="clip c06-badge" data-start="5.4" data-duration="2.7">ATMOSPHERIC VISIBILITY · FOG MODELING</div>
+    <div id="c06-b4" class="clip c06-badge" data-start="8.1" data-duration="2.9">STRUCTURAL WIREFRAME · DEPTH ANALYSIS</div>
+
+    <div id="c06-footer" class="c06-footer">
+      <h2>Simulate weather, visibility &amp; <span>urban form.</span></h2>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.set("#c06-w2", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set("#c06-w3", { clipPath: "inset(0 100% 0 0)" }, 0);
+    tl.set("#c06-w4", { clipPath: "inset(0 100% 0 0)" }, 0);
+
+    tl.fromTo("#c06-footer", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.15);
+
+    tl.fromTo("#c06-scanbar", { opacity: 0, x: 0 }, { opacity: 1, x: 1920, duration: 0.55, ease: "power2.inOut" }, 2.45);
+    tl.fromTo("#c06-w2", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.inOut" }, 2.45);
+    tl.to("#c06-scanbar", { opacity: 0, duration: 0.1 }, 3.0);
+
+    tl.fromTo("#c06-scanbar", { opacity: 0, x: 0 }, { opacity: 1, x: 1920, duration: 0.55, ease: "power2.inOut", immediateRender: false }, 5.25);
+    tl.fromTo("#c06-w3", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.inOut" }, 5.25);
+    tl.to("#c06-scanbar", { opacity: 0, duration: 0.1 }, 5.8);
+
+    tl.fromTo("#c06-scanbar", { opacity: 0, x: 0 }, { opacity: 1, x: 1920, duration: 0.55, ease: "power2.inOut", immediateRender: false }, 7.95);
+    tl.fromTo("#c06-w4", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", duration: 0.55, ease: "power2.inOut" }, 7.95);
+    tl.to("#c06-scanbar", { opacity: 0, duration: 0.1 }, 8.5);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["c06-simulation-shaders"] = tl;
+  </script>
+</template>

@@ -1,0 +1,12 @@
+# Do not index bake inputs or tiles (hundreds of MB; Cursor OOM).
+.geo/
+web/public/city/
+release/
+data/
+node_modules/
+dist/
+*.osm.pbf
+*.parquet
+*.pkl
+*.npy
+*.bin.gz

@@ -19,11 +19,11 @@ from scipy import ndimage
 from rasterio.features import rasterize
 from rasterio.transform import Affine
 from multiprocessing import Pool
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import *
 from blend import make_style, clear_of, seat, hag_window, canopy_peaks, without_near, roof_height
 
-GEO, OUT = sys.argv[1], sys.argv[2]
+GEO, OUT = os.path.abspath(sys.argv[1]).replace('\\', '/'), os.path.abspath(sys.argv[2]).replace('\\', '/')
 # what only someone local knows, all optional: {"fresh": [names of dammed or fresh water], "dense": [area names], "landmarks": [[regex, style, tint]]}
 BAKE = json.load(open(os.path.join(CITY_DIR, 'bake.json'), encoding='utf8')) if os.path.exists(os.path.join(CITY_DIR, 'bake.json')) else {}
 ONLY = sys.argv[3] if len(sys.argv) > 3 else ''
@@ -650,6 +650,9 @@ def building_tile(tx, ty):
         for p in polys(g):
             c = shapely.get_coordinates(p); z0 = float(height(c[:, 0], c[:, 1]).min()); area = p.area
             sty_name, tint = lm if lm else (style(hood, h, area, bcls, sub or '', r), 0)
+            if sty_name not in STY: sty_name = 'concrete'
+            try: tint = int(tint)
+            except (TypeError, ValueError): tint = 0
             sty = STY[sty_name]; o = obb(p)
             if o is None: continue
             rec(*p.bounds, z0, z0 + h, nm)
@@ -762,10 +765,11 @@ if __name__ == '__main__':
     fr = sorted({(math.floor(x / 4), math.floor(y / 4)) for x, y in rng}); jobs += [('f', *t) for t in fr]
     jobs.sort(key=lambda j: (abs(j[1]) + abs(j[2])) * (4 if j[0] == 'f' else 1))
     man = {'g': [], 'f': [], 'b': [], 'm': [], 'l': [], 't': []}; far = collections.defaultdict(list); tot = collections.Counter()
-    ncpu = min(16, max(4, (os.cpu_count() or 8) - 1))
-    with Pool(ncpu) as p:
-        for c, (k, r) in enumerate(p.imap_unordered(run, jobs, chunksize=2)):
-            if c % 500 == 0: log(c, '/', len(jobs), dict(tot))
+    ncpu = min(4 if os.name == 'nt' else 16, max(2, (os.cpu_count() or 8) - 1))
+    # Windows spawn re-imports this file with the wrong argv, so workers never write tiles.
+    def consume(seq):
+        for c, (k, r) in enumerate(seq):
+            if c % 50 == 0: log(c, '/', len(jobs), dict(tot))
             if r is None: continue
             if k == 'g': man['g'].append(r[:2]); tot['gbase'] += r[2]; tot['gover'] += r[3]
             elif k == 'f': man['f'].append(r[:2]); tot['fover'] += r[3]
@@ -775,6 +779,11 @@ if __name__ == '__main__':
                 if mn: man['m'].append((tx, ty))
                 if tn or ln: man['t'].append((tx, ty))
                 far[(math.floor(tx / 4), math.floor(ty / 4))] += keep
+    if os.name == 'nt':
+        consume(run(job) for job in jobs)
+    else:
+        with Pool(ncpu) as p:
+            consume(p.imap_unordered(run, jobs, chunksize=2))
     for (tx, ty), items in sorted(far.items()):
         # Completion order is not stable; far meshes must be, or the checksum moves every bake.
         items = sorted(items, key=lambda t: (round(float(np.mean(t[0][:, 0])), 2), round(float(np.mean(t[0][:, 1])), 2), round(float(t[5]), 2), int(t[2])))

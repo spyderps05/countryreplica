@@ -1,0 +1,238 @@
+<!doctype html>
+<html
+  lang="en"
+  data-resolution="landscape"
+  data-composition-variables='[
+    {"id":"brand_night","type":"color","label":"Brand Night","default":"#0F0D0B"},
+    {"id":"brand_paper","type":"color","label":"Brand Paper","default":"#FBF7F1"},
+    {"id":"brand_ember","type":"color","label":"Brand Ember","default":"#EA8A3C"},
+    {"id":"brand_terra","type":"color","label":"Brand Terra","default":"#C4613A"},
+    {"id":"cta_url","type":"string","label":"CTA URL","default":"spydersolutions.pk"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Living Islamabad — Spyder Solutions (geminivid_DT ISl)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Archivo";
+        src: url("assets/fonts/archivo.woff2") format("woff2");
+        font-weight: 400 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "JetBrains Mono";
+        src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --night: #0f0d0b;
+        --night-2: #17140f;
+        --night-3: #221d17;
+        --paper: #fbf7f1;
+        --cream: #f5eee4;
+        --surface-2: #efe6d9;
+        --ink: #1f1b17;
+        --ink-2: #5a5048;
+        --terra: #c4613a;
+        --ember: #ea8a3c;
+        --sage: #7f9c7e;
+        --water: #5fa8c8;
+        --gold: #a88a2e;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--night);
+        font-family: "Archivo", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--night);
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="90"
+      data-width="1920"
+      data-height="1080"
+    >
+      <div
+        id="s01-hook"
+        class="clip"
+        data-composition-id="s01-hook"
+        data-composition-src="compositions/s01-hook.html"
+        data-start="0"
+        data-duration="7.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="hook"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="s02-twin-city-scale"
+        class="clip"
+        data-composition-id="s02-twin-city-scale"
+        data-composition-src="compositions/s02-twin-city-scale.html"
+        data-start="7.5"
+        data-duration="9"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="scale"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="s03-landmarks"
+        class="clip"
+        data-composition-id="s03-landmarks"
+        data-composition-src="compositions/s03-landmarks.html"
+        data-start="16.5"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="landmarks"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="s04-workspace-ui"
+        class="clip"
+        data-composition-id="s04-workspace-ui"
+        data-composition-src="compositions/s04-workspace-ui.html"
+        data-start="27.5"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="workspace"
+        style="z-index: 4"
+      ></div>
+      <div
+        id="s05-live-feeds"
+        class="clip"
+        data-composition-id="s05-live-feeds"
+        data-composition-src="compositions/s05-live-feeds.html"
+        data-start="38.5"
+        data-duration="11.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="telemetry"
+        style="z-index: 5"
+      ></div>
+      <div
+        id="s06-weather-wireframe"
+        class="clip"
+        data-composition-id="s06-weather-wireframe"
+        data-composition-src="compositions/s06-weather-wireframe.html"
+        data-start="50"
+        data-duration="11"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="shaders"
+        style="z-index: 6"
+      ></div>
+      <div
+        id="s07-sunset-payoff"
+        class="clip"
+        data-composition-id="s07-sunset-payoff"
+        data-composition-src="compositions/s07-sunset-payoff.html"
+        data-start="61"
+        data-duration="10.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="payoff"
+        style="z-index: 7"
+      ></div>
+      <div
+        id="s08-living-pakistan"
+        class="clip"
+        data-composition-id="s08-living-pakistan"
+        data-composition-src="compositions/s08-living-pakistan.html"
+        data-start="71.5"
+        data-duration="10"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="roadmap"
+        style="z-index: 8"
+      ></div>
+      <div
+        id="s09-endcard"
+        class="clip"
+        data-composition-id="s09-endcard"
+        data-composition-src="compositions/s09-endcard.html"
+        data-start="81.5"
+        data-duration="8.5"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        data-beat="endcard"
+        style="z-index: 9"
+      ></div>
+
+      <!-- Music Bed -->
+      <audio
+        id="bgm-main"
+        class="clip"
+        src="assets/audio/bgm-main.mp3"
+        data-start="0"
+        data-duration="90"
+        data-volume="0.82"
+        data-track-index="1"
+      ></audio>
+
+      <!-- Sound Effects (non-overlapping on track 2, peaks aligned 1 frame after visual hit) -->
+      <audio id="sfx-w1" class="clip" src="assets/audio/sfx-whoosh-a.mp3" data-start="7.52" data-duration="1.1" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-w2" class="clip" src="assets/audio/sfx-whoosh-b.mp3" data-start="16.52" data-duration="1.8" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-w3" class="clip" src="assets/audio/sfx-whoosh-a.mp3" data-start="27.52" data-duration="1.1" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-c1" class="clip" src="assets/audio/sfx-click.mp3" data-start="30.13" data-duration="0.2" data-volume="0.95" data-track-index="2"></audio>
+      <audio id="sfx-c2" class="clip" src="assets/audio/sfx-click.mp3" data-start="32.93" data-duration="0.2" data-volume="0.95" data-track-index="2"></audio>
+      <audio id="sfx-c3" class="clip" src="assets/audio/sfx-click.mp3" data-start="35.73" data-duration="0.2" data-volume="0.95" data-track-index="2"></audio>
+      <audio id="sfx-w4" class="clip" src="assets/audio/sfx-whoosh-b.mp3" data-start="38.52" data-duration="1.8" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-w5" class="clip" src="assets/audio/sfx-whoosh-a.mp3" data-start="50.02" data-duration="1.1" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-w6" class="clip" src="assets/audio/sfx-whoosh-b.mp3" data-start="61.02" data-duration="1.8" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-imp1" class="clip" src="assets/audio/sfx-impact.mp3" data-start="66.53" data-duration="1.8" data-volume="0.96" data-track-index="2"></audio>
+      <audio id="sfx-w7" class="clip" src="assets/audio/sfx-whoosh-a.mp3" data-start="71.52" data-duration="1.1" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-w8" class="clip" src="assets/audio/sfx-whoosh-b.mp3" data-start="81.52" data-duration="1.8" data-volume="0.92" data-track-index="2"></audio>
+      <audio id="sfx-imp2" class="clip" src="assets/audio/sfx-impact.mp3" data-start="84.53" data-duration="1.8" data-volume="0.96" data-track-index="2"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

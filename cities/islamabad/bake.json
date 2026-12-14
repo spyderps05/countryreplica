@@ -1,0 +1,40 @@
+{
+  "osm": "https://download.geofabrik.de/asia/pakistan-latest.osm.pbf",
+  "gtfs": [
+    "https://pakbus.app/gtfs/pakbus.zip"
+  ],
+  "landmarks": [
+    ["(?i)faisal.?mosque", "civic", 3, 90],
+    ["(?i)pakistan.?monument", "civic", 3, 37],
+    ["(?i)parliament|national assembly|pak.?secretariat", "civic", 3, 40],
+    ["(?i)supreme.?court", "civic", 3, 45],
+    ["(?i)aiwan.?e.?sadr|president", "civic", 3, 28],
+    ["(?i)prime.?minister", "civic", 3, 22],
+    ["(?i)centaurus", "glass", 4, 200],
+    ["(?i)rawalpindi.?cricket|pindi.?stadium", "concrete", 0, 25],
+    ["(?i)quaid.?e.?azam.?university|qau", "concrete", 0, 25],
+    ["(?i)nust|national university of sciences", "concrete", 0, 30],
+    ["(?i)jinnah.?convention", "concrete", 0, 28],
+    ["(?i)lok.?virsa", "civic", 0, 18],
+    ["(?i)pnca|national council of the arts", "civic", 0, 22],
+    ["(?i)giga.?mall", "glass", 4, 45],
+    ["(?i)islamabad.?international|opis", "industrial", 0, 32]
+  ],
+  "style": {
+    "tall": [["glass", 4], ["modern", 3], ["concrete", 2]],
+    "townBig": [["concrete", 3], ["modern", 2], ["brick", 1]],
+    "townMid": [["concrete", 3], ["brick", 2], ["modern", 1]],
+    "townLow": [["concrete", 2], ["brick", 2], ["wood", 1]],
+    "big": [["concrete", 3], ["industrial", 1], ["glass", 1]],
+    "house": [["concrete", 3], ["brick", 2]],
+    "other": [["concrete", 2], ["brick", 1], ["industrial", 1]]
+  },
+  "canopy": {
+    "wood": 14,
+    "park": 18,
+    "reserve": 16,
+    "scrub": 28
+  },
+  "treeCap": 2800,
+  "fresh": ["Rawal Lake", "Rawal", "Simly"]
+}

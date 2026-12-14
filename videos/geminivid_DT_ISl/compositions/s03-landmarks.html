@@ -1,0 +1,164 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0d0b;
+      font-family: "Archivo", sans-serif;
+    }
+    .s03-part {
+      position: absolute;
+      inset: 0;
+    }
+    .s03-full-vid {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s03-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(15, 13, 11, 0.86) 0%,
+        rgba(15, 13, 11, 0.18) 38%,
+        rgba(15, 13, 11, 0) 65%
+      );
+      pointer-events: none;
+    }
+    .s03-bar {
+      position: absolute;
+      left: 112px;
+      bottom: 112px;
+      background: rgba(15, 13, 11, 0.9);
+      border-left: 4px solid #ea8a3c;
+      padding: 26px 36px;
+      max-width: 980px;
+    }
+    .s03-coord {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #ea8a3c;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .s03-h2 {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f5eee4;
+      line-height: 1.05;
+    }
+    .s03-desc {
+      margin-top: 12px;
+      font-size: 28px;
+      color: rgba(245, 238, 228, 0.8);
+    }
+    .s03-card-crop {
+      position: absolute;
+      right: 112px;
+      top: 112px;
+      width: 580px;
+      height: 350px;
+      overflow: hidden;
+      border: 2px solid #ea8a3c;
+      background: #17140f;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .s03-card-crop img {
+      position: absolute;
+      right: -30px;
+      top: -110px;
+      width: 2880px;
+      height: 1620px;
+      max-width: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s03-landmarks" data-width="1920" data-height="1080">
+    <!-- Part A: Faisal Mosque -->
+    <div id="s03-part-a" class="s03-part">
+      <video
+        id="s03-vid-a"
+        class="clip s03-full-vid"
+        src="assets/footage/clip_faisal_mosque.mp4"
+        data-start="0"
+        data-duration="5.6"
+        muted
+        playsinline
+      ></video>
+      <div class="s03-scrim" data-layout-ignore></div>
+      <div id="s03-bar-a" class="clip s03-bar" data-start="0" data-duration="5.5">
+        <div class="s03-coord">33.729° N · 72.974° E · LANDMARK 01 / 19</div>
+        <h2 class="s03-h2">Faisal Mosque &amp; Margalla Valley</h2>
+        <div class="s03-desc">19 named landmarks · 20 curated venues with live click cards</div>
+      </div>
+      <div id="s03-card-a" class="clip s03-card-crop" data-start="1.8" data-duration="3.7" data-layout-allow-overflow>
+        <img src="assets/screens/ui_landmark_faisal.jpg" alt="Real Faisal Mosque detail card" />
+      </div>
+    </div>
+
+    <!-- Part B: Blue Area & Centaurus -->
+    <div id="s03-part-b" class="s03-part">
+      <video
+        id="s03-vid-b"
+        class="clip s03-full-vid"
+        src="assets/footage/clip_monument_bluearea.mp4"
+        data-start="5.5"
+        data-duration="5.5"
+        data-hf-media-start-basis="local"
+        muted
+        playsinline
+      ></video>
+      <div class="s03-scrim" data-layout-ignore></div>
+      <div id="s03-bar-b" class="clip s03-bar" data-start="5.5" data-duration="5.5">
+        <div class="s03-coord">33.708° N · 73.050° E · COMMERCIAL SPINE</div>
+        <h2 class="s03-h2">Blue Area &amp; The Centaurus</h2>
+        <div class="s03-desc">Pakistan Monument · Parliament House · Rawal Lake · Daman-e-Koh</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s03-bar-a", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.15);
+    tl.fromTo("#s03-card-a", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 1.8);
+
+    // Whip transition to Part B (simultaneous lockstep, zero gap)
+    tl.fromTo(
+      "#s03-part-a",
+      { x: 0 },
+      { x: -1920, duration: 0.32, ease: "power2.inOut" },
+      5.25
+    );
+    tl.fromTo(
+      "#s03-part-b",
+      { x: 1920 },
+      { x: 0, duration: 0.32, ease: "power2.inOut" },
+      5.25
+    );
+    tl.fromTo("#s03-bar-b", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 5.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s03-landmarks"] = tl;
+  </script>
+</template>

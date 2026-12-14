@@ -1,0 +1,185 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0d0b;
+      color: #f5eee4;
+      font-family: "Archivo", sans-serif;
+    }
+    .s05-head {
+      position: absolute;
+      left: 96px;
+      top: 72px;
+      right: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(246, 239, 230, 0.14);
+      padding-bottom: 24px;
+    }
+    .s05-title {
+      font-size: 64px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .s05-title span {
+      color: #ea8a3c;
+    }
+    .s05-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #7f9c7e;
+      letter-spacing: 0.05em;
+    }
+    .s05-sources-crop {
+      position: absolute;
+      left: 96px;
+      top: 210px;
+      width: 680px;
+      height: 700px;
+      overflow: hidden;
+      border: 1px solid rgba(246, 239, 230, 0.2);
+      background: #17140f;
+    }
+    .s05-sources-crop img {
+      position: absolute;
+      right: -28px;
+      top: -115px;
+      width: 3200px;
+      height: 1800px;
+      max-width: none;
+    }
+    .s05-right {
+      position: absolute;
+      left: 836px;
+      top: 210px;
+      width: 988px;
+      height: 580px;
+    }
+    .s05-beat {
+      position: absolute;
+      inset: 0;
+    }
+    .s05-beat-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #ea8a3c;
+      letter-spacing: 0.06em;
+      margin-bottom: 28px;
+    }
+    .s05-item {
+      padding: 28px 0;
+      border-top: 1px solid rgba(246, 239, 230, 0.14);
+    }
+    .s05-item:last-child {
+      border-bottom: 1px solid rgba(246, 239, 230, 0.14);
+    }
+    .s05-item-h {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f5eee4;
+      margin-bottom: 8px;
+    }
+    .s05-item-p {
+      font-size: 28px;
+      color: rgba(245, 238, 228, 0.72);
+    }
+    .s05-truth {
+      position: absolute;
+      left: 836px;
+      bottom: 112px;
+      width: 988px;
+      padding: 22px 28px;
+      background: #17140f;
+      border-left: 4px solid #7f9c7e;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #f5eee4;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s05-live-feeds" data-width="1920" data-height="1080">
+    <div class="s05-head">
+      <h2 class="s05-title">Real-time data. <span>1 Hz live stream.</span></h2>
+      <div class="s05-badge">SSE DELTA STREAM · SQLITE HISTORY</div>
+    </div>
+
+    <div id="s05-crop" class="s05-sources-crop" data-layout-allow-overflow>
+      <img src="assets/screens/ui_sources_drawer.jpg" alt="Real Living Islamabad Data Sources health ledger" />
+    </div>
+
+    <div class="s05-right">
+      <!-- Beat 1: Sky & Airspace -->
+      <div id="s05-beat-1" class="clip s05-beat" data-start="0.4" data-duration="5.3">
+        <div class="s05-beat-label">01 · SKY &amp; AIRSPACE</div>
+        <div class="s05-item">
+          <div class="s05-item-h">ADS-B Aircraft (adsb.lol)</div>
+          <div class="s05-item-p">Live corridor near OPIS with Follow &amp; Ride-Along camera</div>
+        </div>
+        <div class="s05-item">
+          <div class="s05-item-h">OPIS Aviation METARs</div>
+          <div class="s05-item-p">Real airport weather observations via aviationweather.gov</div>
+        </div>
+        <div class="s05-item">
+          <div class="s05-item-h">Overhead Satellites (CelesTrak)</div>
+          <div class="s05-item-p">ISS, Tiangong &amp; Hubble passes tracked in real time</div>
+        </div>
+      </div>
+
+      <!-- Beat 2: Environment & Pulse -->
+      <div id="s05-beat-2" class="clip s05-beat" data-start="5.55" data-duration="5.85">
+        <div class="s05-beat-label">02 · ENVIRONMENT &amp; CITY PULSE</div>
+        <div class="s05-item">
+          <div class="s05-item-h">Open-Meteo Weather &amp; CAMS AQI</div>
+          <div class="s05-item-p">Plus Sensor.Community PM2.5 / PM10 ground stations</div>
+        </div>
+        <div class="s05-item">
+          <div class="s05-item-h">4 Pakistan News Feeds</div>
+          <div class="s05-item-p">Dawn, The News, The Nation &amp; Express Tribune RSS</div>
+        </div>
+        <div class="s05-item">
+          <div class="s05-item-h">USGS Quakes &amp; Zero-LLM Rules</div>
+          <div class="s05-item-p">Deterministic observations saved to SQLite every 15 s</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s05-truth" class="s05-truth">
+      PROVENANCE RULE: OBSERVED · ESTIMATED · SIMULATED
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s05-crop", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.1);
+    tl.fromTo("#s05-truth", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power4.out" }, 0.3);
+
+    tl.fromTo("#s05-beat-1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.4);
+    tl.fromTo("#s05-beat-1 .s05-item", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.35, stagger: 1.1, ease: "expo.out" }, 0.5);
+    tl.fromTo("#s05-beat-1", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in", immediateRender: false }, 5.4);
+
+    tl.fromTo("#s05-beat-2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 5.55);
+    tl.fromTo("#s05-beat-2 .s05-item", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.35, stagger: 1.0, ease: "expo.out" }, 5.6);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s05-live-feeds"] = tl;
+  </script>
+</template>

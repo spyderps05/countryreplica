@@ -1,0 +1,10 @@
+*.mp4
+*.wav
+*.mp3
+.hyperframes/
+.media/
+node_modules/
+assets/footage/
+assets/audio/
+assets/screens/
+assets/fonts/

@@ -1,0 +1,172 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0d0b;
+      font-family: "Archivo", sans-serif;
+    }
+    #c01-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .c01-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 13, 11, 0.88) 0%,
+        rgba(15, 13, 11, 0.56) 46%,
+        rgba(15, 13, 11, 0.1) 100%
+      );
+      pointer-events: none;
+    }
+    .c01-top {
+      position: absolute;
+      left: 112px;
+      top: 84px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: #ea8a3c;
+    }
+    .c01-band {
+      position: absolute;
+      left: 112px;
+      bottom: 132px;
+      width: 1160px;
+      border-left: 4px solid #ea8a3c;
+      padding-left: 36px;
+    }
+    .c01-line {
+      font-size: 88px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #f5eee4;
+    }
+    .c01-word {
+      display: inline-block;
+      margin-right: 0.22em;
+    }
+    .c01-ember {
+      color: #ea8a3c;
+    }
+    .c01-sub {
+      margin-top: 22px;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: rgba(245, 238, 228, 0.84);
+    }
+  </style>
+
+  <div id="root" data-composition-id="c01-reveal" data-width="1920" data-height="1080">
+    <video
+      id="c01-video"
+      class="clip"
+      src="assets/footage/clip_hero_overview.mp4"
+      data-start="0"
+      data-duration="8.5"
+      muted
+      playsinline
+      loop
+    ></video>
+
+    <div class="c01-scrim" data-layout-ignore></div>
+    <div id="c01-top" class="c01-top">ISLAMABAD DIGITAL TWIN · SPYDER SOLUTIONS</div>
+
+    <div class="c01-band">
+      <div id="c01-line-a" class="clip c01-line" data-start="0" data-duration="3.05">
+        <span class="c01-word c01-wa">Cities</span>
+        <span class="c01-word c01-wa">move</span>
+        <span class="c01-word c01-wa">in</span>
+        <span class="c01-word c01-wa c01-ember">real</span>
+        <span class="c01-word c01-wa c01-ember">time.</span>
+      </div>
+
+      <div id="c01-line-b" class="clip c01-line" data-start="3.05" data-duration="2.25">
+        <span class="c01-word c01-wb">Static</span>
+        <span class="c01-word c01-wb">maps</span>
+        <span class="c01-word c01-wb">don't.</span>
+      </div>
+
+      <div id="c01-line-c" class="clip c01-line" data-start="5.3" data-duration="3.15">
+        <span class="c01-word c01-wc">Living</span>
+        <span class="c01-word c01-wc c01-ember">Islamabad.</span>
+      </div>
+
+      <div id="c01-sub" class="clip c01-sub" data-start="5.65" data-duration="2.8">
+        Real-time 3D urban intelligence — engineered by Spyder Solutions.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c01-top", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power4.out" }, 0.05);
+
+    tl.fromTo(
+      ".c01-wa",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power4.out" },
+      0.08
+    );
+    tl.fromTo(
+      "#c01-line-a",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in", immediateRender: false },
+      2.8
+    );
+
+    tl.fromTo(
+      ".c01-wb",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.08, ease: "power4.out" },
+      3.1
+    );
+    tl.fromTo(
+      "#c01-line-b",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in", immediateRender: false },
+      5.05
+    );
+
+    tl.fromTo(
+      ".c01-wc",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.18, stagger: 0.1, ease: "power4.out" },
+      5.35
+    );
+    tl.fromTo(
+      "#c01-sub",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" },
+      5.7
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["c01-reveal"] = tl;
+  </script>
+</template>

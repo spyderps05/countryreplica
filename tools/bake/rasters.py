@@ -5,7 +5,7 @@ Usage: rasters.py SRC_DIR OUT_DIR"""
 import sys, glob, os, numpy as np, rasterio, time
 from rasterio.warp import reproject, Resampling, transform_bounds
 from rasterio.transform import Affine
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import *
 src, out = sys.argv[1], sys.argv[2]
 X_END, N_END = (TX1 + 1) * TILE, (TY1 + 1) * TILE

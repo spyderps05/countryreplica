@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dawn-rss",
+    "name": "Dawn — Pakistan news RSS",
+    "provider": "Dawn",
+    "category": "news",
+    "docs": "https://www.dawn.com/",
+    "endpoint": "https://www.dawn.com/feeds/home",
+    "dataType": "RSS: headline and link only",
+    "coverage": "National; filtered to recent items for the activity feed",
+    "auth": "none",
+    "pricing": "free RSS",
+    "rateLimit": "polled every 30 min",
+    "updateFrequency": "as published",
+    "observedLatency": null,
+    "license": "Publisher copyright; headline and link only, linking back to Dawn",
+    "class": "near-real-time",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "RSS endpoint used by cities/islamabad/adapters/culture/news.ts"
+    },
+    "limitations": "No map pins. Crime/tragedy headlines filtered out. Removed on request.",
+    "adapter": "cities/islamabad/adapters/culture/news.ts"
+  },
+  {
+    "id": "thenews-rss",
+    "name": "The News International RSS",
+    "provider": "The News International",
+    "category": "news",
+    "docs": "https://www.thenews.com.pk/",
+    "endpoint": "https://www.thenews.com.pk/rss/1/1",
+    "dataType": "RSS: headline and link only",
+    "coverage": "National",
+    "auth": "none",
+    "pricing": "free RSS",
+    "rateLimit": "polled every 30 min",
+    "updateFrequency": "as published",
+    "observedLatency": null,
+    "license": "Publisher copyright; headline and link only",
+    "class": "near-real-time",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "RSS wired in news adapter"
+    },
+    "limitations": "Same filters as Dawn feed.",
+    "adapter": "cities/islamabad/adapters/culture/news.ts"
+  },
+  {
+    "id": "nation-rss",
+    "name": "The Nation RSS",
+    "provider": "The Nation",
+    "category": "news",
+    "docs": "https://www.nation.com.pk/",
+    "endpoint": "https://www.nation.com.pk/rss/national",
+    "dataType": "RSS: headline and link only",
+    "coverage": "National",
+    "auth": "none",
+    "pricing": "free RSS",
+    "rateLimit": "polled every 45 min",
+    "updateFrequency": "as published",
+    "observedLatency": null,
+    "license": "Publisher copyright; headline and link only",
+    "class": "near-real-time",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-04-13",
+      "result": "RSS wired in news adapter"
+    },
+    "limitations": "Same filters as Dawn feed.",
+    "adapter": "cities/islamabad/adapters/culture/news.ts"
+  },
+  {
+    "id": "tribune-rss",
+    "name": "Express Tribune RSS",
+    "provider": "Express Tribune",
+    "category": "news",
+    "docs": "https://tribune.com.pk/",
+    "endpoint": "https://tribune.com.pk/feed/home",
+    "dataType": "RSS: headline and link only",
+    "coverage": "National",
+    "auth": "none",
+    "pricing": "free RSS",
+    "rateLimit": "polled every 30 min",
+    "updateFrequency": "as published",
+    "observedLatency": null,
+    "license": "Publisher copyright; headline and link only",
+    "class": "near-real-time",
+    "status": "integrated",
+    "tested": {
+      "at": "2026-12-14",
+      "result": "HTTP 200 RSS; wired in news adapter"
+    },
+    "limitations": "Same filters as Dawn feed.",
+    "adapter": "cities/islamabad/adapters/culture/news.ts"
+  }
+]

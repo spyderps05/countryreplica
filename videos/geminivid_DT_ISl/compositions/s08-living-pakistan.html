@@ -1,0 +1,196 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #fbf7f1;
+      color: #1f1b17;
+      font-family: "Archivo", sans-serif;
+    }
+    .s08-wrap {
+      position: absolute;
+      left: 112px;
+      right: 112px;
+      top: 96px;
+      bottom: 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .s08-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #c4613a;
+      margin-bottom: 16px;
+    }
+    .s08-h2 {
+      font-size: 76px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      color: #1f1b17;
+    }
+    .s08-h2 span {
+      color: #c4613a;
+    }
+    .s08-ridge-box {
+      width: 100%;
+      height: 180px;
+      display: flex;
+      align-items: flex-end;
+    }
+    .s08-ridge-svg {
+      width: 100%;
+      height: 170px;
+      overflow: visible;
+    }
+    .s08-timeline {
+      position: relative;
+      border-top: 2px solid #1f1b17;
+      padding-top: 32px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+    }
+    .s08-stop {
+      position: relative;
+    }
+    .s08-dot {
+      position: absolute;
+      top: -43px;
+      left: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 3px solid #1f1b17;
+      background: #fbf7f1;
+    }
+    .s08-dot.live {
+      background: #c4613a;
+      border-color: #c4613a;
+    }
+    .s08-stop-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #a64a26;
+      margin-bottom: 10px;
+    }
+    .s08-stop-tag.muted {
+      color: #5a5048;
+    }
+    .s08-stop-name {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .s08-stop-desc {
+      font-size: 28px;
+      color: #5a5048;
+      line-height: 1.3;
+    }
+    .s08-survey-note {
+      border-top: 1px solid rgba(31, 27, 23, 0.16);
+      padding-top: 24px;
+      font-size: 30px;
+      color: #5a5048;
+      line-height: 1.35;
+    }
+    .s08-survey-note strong {
+      color: #1f1b17;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s08-living-pakistan" data-width="1920" data-height="1080">
+    <div class="s08-wrap">
+      <div>
+        <div id="s08-eye" class="s08-eyebrow">OPEN ENGINE · CITY-PACK ARCHITECTURE</div>
+        <h2 id="s08-title" class="s08-h2">Islamabad is <span>city one.</span></h2>
+      </div>
+
+      <div class="s08-ridge-box">
+        <svg class="s08-ridge-svg" viewBox="0 0 560 130" preserveAspectRatio="none">
+          <path
+            id="s08-ridge-path"
+            pathLength="1"
+            d="M0 118 C40 70 80 55 120 62 C160 40 200 28 240 48 C280 22 320 18 360 42 C400 30 440 48 480 70 C510 85 535 100 560 110"
+            fill="none"
+            stroke="#c4613a"
+            stroke-width="2.5"
+          />
+        </svg>
+      </div>
+
+      <div id="s08-timeline" class="s08-timeline" data-hold>
+        <div class="s08-stop">
+          <div class="s08-dot live"></div>
+          <div class="s08-stop-tag">01 · LIVE NOW</div>
+          <div class="s08-stop-name">Islamabad + Pindi</div>
+          <div class="s08-stop-desc">Baked 3D city + live flights, weather, AQI &amp; news</div>
+        </div>
+        <div class="s08-stop">
+          <div class="s08-dot"></div>
+          <div class="s08-stop-tag muted">02 · NEXT PACK</div>
+          <div class="s08-stop-name">Lahore</div>
+          <div class="s08-stop-desc">City pack template ready for regional feeds</div>
+        </div>
+        <div class="s08-stop">
+          <div class="s08-dot"></div>
+          <div class="s08-stop-tag muted">03 · NEXT PACK</div>
+          <div class="s08-stop-name">Karachi</div>
+          <div class="s08-stop-desc">City pack template + live AIS maritime vessels</div>
+        </div>
+      </div>
+
+      <div id="s08-note" class="s08-survey-note" data-hold>
+        <strong>Survey-grade ready:</strong> Built to ingest Spyder Drone, LiDAR &amp; I3S photogrammetry meshes directly into the bake.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s08-eye", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 0.1);
+    tl.fromTo("#s08-title", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power4.out" }, 0.2);
+
+    tl.fromTo(
+      "#s08-ridge-path",
+      { strokeDasharray: 1, strokeDashoffset: 1 },
+      { strokeDashoffset: 0, duration: 1.4, ease: "power2.inOut" },
+      0.4
+    );
+
+    tl.fromTo(
+      ".s08-stop",
+      { opacity: 0, y: 18 },
+      { opacity: 1, y: 0, duration: 0.45, stagger: 1.1, ease: "expo.out" },
+      1.1
+    );
+
+    tl.fromTo("#s08-note", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 4.8);
+    tl.fromTo(".s08-dot.live", { scale: 1 }, { scale: 1.35, duration: 0.5, yoyo: true, repeat: 1, ease: "power2.inOut" }, 7.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s08-living-pakistan"] = tl;
+  </script>
+</template>

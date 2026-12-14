@@ -6,10 +6,10 @@ route_id has its trains drawn on these lines."""
 import sys, os, re, json, csv, io, zipfile, gzip, collections, numpy as np, shapely
 from shapely.geometry import box
 from scipy import ndimage
-sys.path.insert(0, __file__.rsplit('/', 1)[0])
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from geo import *
 
-GEO, OUT = sys.argv[1:3]
+GEO, OUT = os.path.abspath(sys.argv[1]).replace('\\', '/'), os.path.abspath(sys.argv[2]).replace('\\', '/')
 _h = gzip.open(OUT + '/height.bin.gz').read()
 if _h[:4] == b'LBH2':
     _n = GH * GW

@@ -1,0 +1,162 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0d0b;
+      font-family: "Archivo", sans-serif;
+    }
+    #s01-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .s01-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(15, 13, 11, 0.88) 0%,
+        rgba(15, 13, 11, 0.56) 44%,
+        rgba(15, 13, 11, 0.12) 100%
+      );
+      pointer-events: none;
+    }
+    .s01-band {
+      position: absolute;
+      left: 112px;
+      bottom: 132px;
+      width: 1080px;
+      border-left: 4px solid #ea8a3c;
+      padding-left: 36px;
+    }
+    .s01-eyebrow {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: #ea8a3c;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .s01-line {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #f5eee4;
+    }
+    .s01-word {
+      display: inline-block;
+      margin-right: 0.22em;
+    }
+    .s01-ember {
+      color: #ea8a3c;
+    }
+    .s01-sub {
+      margin-top: 22px;
+      font-size: 32px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: rgba(245, 238, 228, 0.82);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s01-hook" data-width="1920" data-height="1080">
+    <video
+      id="s01-video"
+      class="clip"
+      src="assets/footage/clip_hero_overview.mp4"
+      data-start="0"
+      data-duration="7.5"
+      muted
+      playsinline
+      loop
+    ></video>
+
+    <div class="s01-scrim" data-layout-ignore></div>
+
+    <div class="s01-band">
+      <div id="s01-eyebrow" class="s01-eyebrow">33.6938° N · 73.0652° E · ISLAMABAD</div>
+
+      <div id="s01-line-a" class="clip s01-line" data-start="0" data-duration="3.1">
+        <span class="s01-word s01-wa">A</span>
+        <span class="s01-word s01-wa">city</span>
+        <span class="s01-word s01-wa">isn't</span>
+        <span class="s01-word s01-wa">a</span>
+        <span class="s01-word s01-wa">flat</span>
+        <span class="s01-word s01-wa">map.</span>
+      </div>
+
+      <div id="s01-line-b" class="clip s01-line" data-start="3.1" data-duration="4.3">
+        <span class="s01-word s01-wb">Meet</span>
+        <span class="s01-word s01-wb">Living</span>
+        <span class="s01-word s01-wb s01-ember">Islamabad.</span>
+      </div>
+
+      <div id="s01-sub" class="clip s01-sub" data-start="3.5" data-duration="3.9">
+        Pakistan's first live 3D digital twin
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#s01-eyebrow",
+      { opacity: 0 },
+      { opacity: 1, duration: 0.25, ease: "power4.out" },
+      0.0
+    );
+
+    tl.fromTo(
+      ".s01-wa",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.16, stagger: 0.07, ease: "power4.out" },
+      0.08
+    );
+
+    tl.fromTo(
+      "#s01-line-a",
+      { opacity: 1, filter: "blur(0px)" },
+      { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" },
+      2.85
+    );
+
+    tl.fromTo(
+      ".s01-wb",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.18, stagger: 0.09, ease: "power4.out" },
+      3.15
+    );
+
+    tl.fromTo(
+      "#s01-sub",
+      { opacity: 0, filter: "blur(6px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" },
+      3.6
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s01-hook"] = tl;
+  </script>
+</template>

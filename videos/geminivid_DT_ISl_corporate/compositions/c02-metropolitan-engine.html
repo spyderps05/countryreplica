@@ -1,0 +1,183 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #fbf7f1;
+      color: #1f1b17;
+      font-family: "Archivo", sans-serif;
+    }
+    .c02-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(31, 27, 23, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(31, 27, 23, 0.06) 1px, transparent 1px);
+      background-size: 160px 120px;
+      pointer-events: none;
+    }
+    .c02-left {
+      position: absolute;
+      left: 96px;
+      top: 112px;
+      width: 740px;
+    }
+    .c02-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #a64a26;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .c02-title {
+      font-size: 62px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #1f1b17;
+      margin-bottom: 48px;
+    }
+    .c02-title span {
+      color: #c4613a;
+    }
+    .c02-rows {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(31, 27, 23, 0.16);
+    }
+    .c02-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 26px 0;
+      border-bottom: 1px solid rgba(31, 27, 23, 0.16);
+    }
+    .c02-row-k {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 600;
+      color: #1f1b17;
+    }
+    .c02-row-v {
+      font-size: 28px;
+      font-weight: 400;
+      color: #5a5048;
+      text-align: right;
+    }
+    .c02-stage-wrap {
+      position: absolute;
+      left: 880px;
+      top: 110px;
+      width: 944px;
+      height: 860px;
+      overflow: hidden;
+      border: 1px solid rgba(31, 27, 23, 0.22);
+      background: #0f0d0b;
+      transform-origin: center center;
+    }
+    #c02-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .c02-stage-cap {
+      position: absolute;
+      left: 24px;
+      bottom: 24px;
+      background: rgba(15, 13, 11, 0.9);
+      color: #f5eee4;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      padding: 12px 20px;
+      border-left: 4px solid #ea8a3c;
+    }
+  </style>
+
+  <div id="root" data-composition-id="c02-metropolitan-engine" data-width="1920" data-height="1080">
+    <div class="c02-grid-bg" data-layout-ignore></div>
+
+    <div id="c02-left" class="c02-left">
+      <div class="c02-kicker">PROPRIETARY SPATIAL ARCHITECTURE</div>
+      <h2 class="c02-title">
+        One unified 3D engine.<br /><span>Metropolitan scale.</span>
+      </h2>
+
+      <div class="c02-rows">
+        <div class="c02-row">
+          <span class="c02-row-k">TWIN-CITY FOOTPRINT</span>
+          <span class="c02-row-v">Islamabad, Rawalpindi &amp; Lake</span>
+        </div>
+        <div class="c02-row">
+          <span class="c02-row-k">3D URBAN GEOMETRY</span>
+          <span class="c02-row-v">Terrain, Corridors &amp; Elevation</span>
+        </div>
+        <div class="c02-row">
+          <span class="c02-row-k">REAL-TIME ENGINE</span>
+          <span class="c02-row-v">Custom WebGL 2 · Adaptive LOD</span>
+        </div>
+        <div class="c02-row">
+          <span class="c02-row-k">ZERO-INSTALL ACCESS</span>
+          <span class="c02-row-v">Browser Deployment at 60 FPS</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="c02-stage" class="c02-stage-wrap">
+      <video
+        id="c02-video"
+        class="clip"
+        src="assets/footage/clip_whole_city.mp4"
+        data-start="0"
+        data-duration="9.5"
+        muted
+        playsinline
+        loop
+      ></video>
+      <div id="c02-cap" class="c02-stage-cap">METROPOLITAN DIGITAL TWIN · LIVE 3D RENDER</div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c02-left", { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.05);
+    tl.fromTo(".c02-row", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.65, ease: "power4.out" }, 0.55);
+    tl.fromTo("#c02-stage", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 0.15);
+
+    tl.fromTo(
+      "#c02-stage",
+      { scale: 1, x: 0, y: 0 },
+      { scale: 2.05, x: -392, y: 0, duration: 0.85, ease: "power2.inOut", immediateRender: false },
+      8.45
+    );
+    tl.fromTo(
+      "#c02-left",
+      { opacity: 1 },
+      { opacity: 0, duration: 0.35, ease: "power3.in", immediateRender: false },
+      8.45
+    );
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["c02-metropolitan-engine"] = tl;
+  </script>
+</template>

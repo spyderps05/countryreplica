@@ -1,0 +1,185 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f5eee4;
+      color: #1f1b17;
+      font-family: "Archivo", sans-serif;
+    }
+    .c04-top {
+      position: absolute;
+      left: 96px;
+      top: 56px;
+      right: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(31, 27, 23, 0.16);
+      padding-bottom: 20px;
+    }
+    .c04-title {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #1f1b17;
+    }
+    .c04-title span {
+      color: #c4613a;
+    }
+    .c04-kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #5a5048;
+    }
+    .c04-stage {
+      position: absolute;
+      left: 96px;
+      top: 176px;
+      width: 1728px;
+      height: 820px;
+      overflow: hidden;
+      border: 1px solid rgba(31, 27, 23, 0.22);
+      background: #0f0d0b;
+    }
+    .c04-screen {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1728px;
+      height: 972px;
+    }
+    .c04-drawer-focus {
+      position: absolute;
+      right: 64px;
+      top: 40px;
+      width: 680px;
+      height: 740px;
+      overflow: hidden;
+      border: 2px solid #ea8a3c;
+      background: #17140f;
+      box-shadow: 0 28px 64px rgba(15, 13, 11, 0.45);
+    }
+    .c04-drawer-focus img {
+      position: absolute;
+      right: -28px;
+      top: -118px;
+      width: 3200px;
+      height: 1800px;
+      max-width: none;
+    }
+    .c04-caption-box {
+      position: absolute;
+      left: 64px;
+      bottom: 56px;
+      width: 820px;
+      background: rgba(15, 13, 11, 0.92);
+      color: #f5eee4;
+      padding: 28px 34px;
+      border-left: 4px solid #ea8a3c;
+    }
+    .c04-cap-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #ea8a3c;
+      margin-bottom: 8px;
+    }
+    .c04-cap-text {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    #c04-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+    }
+  </style>
+
+  <div id="root" data-composition-id="c04-command-workspace" data-width="1920" data-height="1080">
+    <div class="c04-top">
+      <h2 class="c04-title">Built for <span>planners, developers &amp; leadership.</span></h2>
+      <div class="c04-kbd">COMMAND INTERFACE</div>
+    </div>
+
+    <div class="c04-stage">
+      <img id="c04-base" class="c04-screen" src="assets/screens/ui_full_workspace.jpg" alt="Spyder Digital Twin Workspace" />
+
+      <!-- Isolated Layers Drawer -->
+      <div id="c04-panel-layers" class="clip" data-start="2.55" data-duration="4.35">
+        <div class="c04-drawer-focus" data-layout-allow-overflow>
+          <img src="assets/screens/ui_layers_drawer.jpg" alt="Layer Orchestration Drawer" />
+        </div>
+        <div class="c04-caption-box">
+          <div class="c04-cap-tag">LAYER ORCHESTRATION</div>
+          <div class="c04-cap-text">Toggle mobility corridors, airspace, venues &amp; environmental sensors</div>
+        </div>
+      </div>
+
+      <!-- Isolated Time & Weather Drawer -->
+      <div id="c04-panel-time" class="clip" data-start="6.75" data-duration="4.65">
+        <div class="c04-drawer-focus" data-layout-allow-overflow>
+          <img src="assets/screens/ui_time_drawer.jpg" alt="Climate and Time Control Drawer" />
+        </div>
+        <div class="c04-caption-box">
+          <div class="c04-cap-tag">CLIMATE &amp; TIME CONTROL</div>
+          <div class="c04-cap-text">Scrub solar time, preview weather states &amp; replay historical activity</div>
+        </div>
+      </div>
+
+      <svg id="c04-cursor" viewBox="0 0 24 24" data-layout-ignore>
+        <path
+          d="M4 2v17.5l4.8-4.3 3.1 7 2.8-1.2-3.1-7 6.6-.5z"
+          fill="#fbf7f1"
+          stroke="#0f0d0b"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c04-base", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power4.out" }, 0.0);
+
+    // Cursor clicks Layers
+    tl.fromTo("#c04-cursor", { x: 900, y: 700, opacity: 0 }, { x: 1522, y: 24, opacity: 1, duration: 0.65, ease: "power2.inOut" }, 1.85);
+    tl.fromTo("#c04-cursor", { scale: 1 }, { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 2.55);
+
+    tl.fromTo("#c04-panel-layers", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 2.6);
+    tl.fromTo("#c04-panel-layers", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power3.in", immediateRender: false }, 6.6);
+
+    // Cursor clicks Time & Weather
+    tl.fromTo("#c04-cursor", { x: 1522, y: 24 }, { x: 1596, y: 24, duration: 0.45, ease: "power2.inOut", immediateRender: false }, 6.25);
+    tl.fromTo("#c04-cursor", { scale: 1 }, { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 6.75);
+
+    tl.fromTo("#c04-panel-time", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 6.8);
+    tl.fromTo("#c04-cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, 8.0);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["c04-command-workspace"] = tl;
+  </script>
+</template>

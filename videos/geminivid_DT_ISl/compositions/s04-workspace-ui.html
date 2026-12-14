@@ -1,0 +1,210 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #f5eee4;
+      color: #1f1b17;
+      font-family: "Archivo", sans-serif;
+    }
+    .s04-top {
+      position: absolute;
+      left: 96px;
+      top: 56px;
+      right: 96px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid rgba(31, 27, 23, 0.16);
+      padding-bottom: 20px;
+    }
+    .s04-title {
+      font-size: 54px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #1f1b17;
+    }
+    .s04-title span {
+      color: #c4613a;
+    }
+    .s04-kbd {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #5a5048;
+    }
+    .s04-stage {
+      position: absolute;
+      left: 96px;
+      top: 176px;
+      width: 1728px;
+      height: 820px;
+      overflow: hidden;
+      border: 1px solid rgba(31, 27, 23, 0.22);
+      background: #0f0d0b;
+    }
+    .s04-screen {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1728px;
+      height: 972px;
+    }
+    .s04-drawer-focus {
+      position: absolute;
+      right: 64px;
+      top: 40px;
+      width: 680px;
+      height: 740px;
+      overflow: hidden;
+      border: 2px solid #ea8a3c;
+      background: #17140f;
+      box-shadow: 0 28px 64px rgba(15, 13, 11, 0.45);
+    }
+    .s04-drawer-focus img {
+      position: absolute;
+      right: -28px;
+      top: -118px;
+      width: 3200px;
+      height: 1800px;
+      max-width: none;
+    }
+    .s04-caption-box {
+      position: absolute;
+      left: 64px;
+      bottom: 56px;
+      width: 820px;
+      background: rgba(15, 13, 11, 0.92);
+      color: #f5eee4;
+      padding: 28px 34px;
+      border-left: 4px solid #ea8a3c;
+    }
+    .s04-cap-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #ea8a3c;
+      margin-bottom: 8px;
+    }
+    .s04-cap-text {
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    #s04-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 56px;
+      height: 56px;
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.45));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s04-workspace-ui" data-width="1920" data-height="1080">
+    <div class="s04-top">
+      <h2 class="s04-title">Explore every <span>sector, layer &amp; view.</span></h2>
+      <div id="s04-kbd" class="s04-kbd">SHORTCUTS: / · L · P · M</div>
+    </div>
+
+    <div class="s04-stage">
+      <!-- Real full workspace base -->
+      <img id="s04-base" class="s04-screen" src="assets/screens/ui_full_workspace.jpg" alt="Living Islamabad workspace" />
+
+      <!-- Isolated real Search Drawer -->
+      <div id="s04-panel-search" class="clip" data-start="2.55" data-duration="2.95">
+        <div class="s04-drawer-focus" data-layout-allow-overflow>
+          <img src="assets/screens/ui_search_drawer.jpg" alt="Real Search Drawer" />
+        </div>
+        <div class="s04-caption-box">
+          <div class="s04-cap-tag">SEARCH ( / )</div>
+          <div class="s04-cap-text">Instant lookup across landmarks, sectors &amp; OPIS</div>
+        </div>
+      </div>
+
+      <!-- Isolated real Layers Drawer -->
+      <div id="s04-panel-layers" class="clip" data-start="5.35" data-duration="2.95">
+        <div class="s04-drawer-focus" data-layout-allow-overflow>
+          <img src="assets/screens/ui_layers_drawer.jpg" alt="Real Layers Drawer" />
+        </div>
+        <div class="s04-caption-box">
+          <div class="s04-cap-tag">LAYERS ( L )</div>
+          <div class="s04-cap-text">Toggle live airspace, transit routes, news &amp; labels</div>
+        </div>
+      </div>
+
+      <!-- Isolated real Places Drawer -->
+      <div id="s04-panel-places" class="clip" data-start="8.15" data-duration="2.8">
+        <div class="s04-drawer-focus" data-layout-allow-overflow>
+          <img src="assets/screens/ui_places_drawer.jpg" alt="Real Places Drawer" />
+        </div>
+        <div class="s04-caption-box">
+          <div class="s04-cap-tag">PLACES &amp; VIEWS ( P )</div>
+          <div class="s04-cap-text">11 curated viewpoints · 16 sectors · Tour &amp; Ambient mode</div>
+        </div>
+      </div>
+
+      <!-- Vector Cursor -->
+      <svg id="s04-cursor" viewBox="0 0 24 24" data-layout-ignore>
+        <path
+          d="M4 2v17.5l4.8-4.3 3.1 7 2.8-1.2-3.1-7 6.6-.5z"
+          fill="#fbf7f1"
+          stroke="#0f0d0b"
+          stroke-width="1.5"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s04-base", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power4.out" }, 0.0);
+
+    // Cursor enters from bottom center and clicks Search icon (top right toolbar)
+    tl.fromTo(
+      "#s04-cursor",
+      { x: 900, y: 700, opacity: 0 },
+      { x: 1480, y: 24, opacity: 1, duration: 0.65, ease: "power2.inOut" },
+      1.85
+    );
+    tl.fromTo("#s04-cursor", { scale: 1 }, { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 2.55);
+
+    tl.fromTo("#s04-panel-search", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 2.6);
+    tl.fromTo("#s04-panel-search", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power3.in", immediateRender: false }, 5.2);
+
+    // Cursor moves to Layers icon and clicks
+    tl.fromTo("#s04-cursor", { x: 1480, y: 24 }, { x: 1522, y: 24, duration: 0.4, ease: "power2.inOut", immediateRender: false }, 4.9);
+    tl.fromTo("#s04-cursor", { scale: 1 }, { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 5.35);
+
+    tl.fromTo("#s04-panel-layers", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 5.4);
+    tl.fromTo("#s04-panel-layers", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power3.in", immediateRender: false }, 8.0);
+
+    // Cursor moves to Places icon and clicks
+    tl.fromTo("#s04-cursor", { x: 1522, y: 24 }, { x: 1564, y: 24, duration: 0.4, ease: "power2.inOut", immediateRender: false }, 7.7);
+    tl.fromTo("#s04-cursor", { scale: 1 }, { scale: 0.82, duration: 0.08, yoyo: true, repeat: 1, immediateRender: false }, 8.15);
+
+    tl.fromTo("#s04-panel-places", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.35, ease: "expo.out" }, 8.2);
+    tl.fromTo("#s04-cursor", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power3.in", immediateRender: false }, 9.2);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["s04-workspace-ui"] = tl;
+  </script>
+</template>

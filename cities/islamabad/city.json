@@ -1,0 +1,248 @@
+{
+  "v": 1,
+  "id": "islamabad",
+  "name": "Islamabad",
+  "title": "Living Islamabad",
+  "region": "Islamabad and Rawalpindi",
+  "description": "Living Islamabad — the first Living Pakistan city. A live 3D miniature of Islamabad and Rawalpindi from open map data, by Spyder Solutions.",
+  "tz": "Asia/Karachi",
+  "center": { "lat": 33.6938, "lon": 73.0652 },
+  "bounds": { "south": 33.45, "west": 72.78, "north": 33.8, "east": 73.3 },
+  "air": { "lat": 33.55, "lon": 72.83, "nm": 40 },
+  "airport": {
+    "icao": "OPIS",
+    "iata": "ISB",
+    "name": "Islamabad International",
+    "lat": 33.549,
+    "lon": 72.8257,
+    "groundM": 537,
+    "geoidM": -42,
+    "runways": [
+      ["10L", 33.553001, 72.806602, "28R", 33.547001, 72.8452],
+      ["10R", 33.551174, 72.806145, "28L", 33.545124, 72.844826]
+    ]
+  },
+  "airports": [
+    {
+      "icao": "OPRN",
+      "iata": "RAW",
+      "name": "Benazir Bhutto International (closed)",
+      "lat": 33.6167,
+      "lon": 73.0992,
+      "aliases": ["Chaklala", "Old Islamabad Airport"]
+    }
+  ],
+  "view": {
+    "open": { "x": 400, "z": 200, "dist": 6200, "az": 210, "tilt": 28 },
+    "openPhone": { "x": 400, "z": 200, "dist": 8200, "az": 205, "tilt": 30 }
+  },
+  "look": {
+    "ground": {
+      "land": "#cfc6b0", "park": "#8fb46a", "grass": "#9cbe72", "wood": "#5f8a4a", "pitch": "#86b062", "cemetery": "#9bb67e",
+      "golf": "#93ba6c", "reserve": "#7a9a5c", "scrub": "#a09870", "aerodrome": "#a9bb88", "apron": "#b7b4ad", "taxiway": "#8f8e8b",
+      "pool": "#5fb8bf", "water": "#3f8a8c", "sidewalk": "#cfc8ba", "footpath": "#ddd3bf"
+    },
+    "water": ["#4a8a82", "#2f6e6c", "#1f4f52"],
+    "grade": { "warm": [1.06, 1.0, 0.92], "sat": 1.1, "haze": 0.85 }
+  },
+  "products": { "future": false, "tours": false, "past": false, "overlays": false, "years": false },
+  "places": [
+    ["Faisal Mosque", { "x": -8403, "z": -3945, "dist": 1800, "az": 140, "tilt": 28 }],
+    ["Pakistan Monument", { "x": 343, "z": 66, "dist": 1200, "az": 200, "tilt": 30 }],
+    ["Blue Area", { "x": -945, "z": -2343, "dist": 2200, "az": 40, "tilt": 36 }],
+    ["Daman-e-Koh", { "x": -908, "z": -5019, "dist": 2400, "az": 180, "tilt": 26 }],
+    ["Parliament and the Hill", { "x": 2621, "z": -4554, "dist": 2000, "az": 220, "tilt": 32 }],
+    ["Centaurus", { "x": -1436, "z": -1514, "dist": 1400, "az": 90, "tilt": 34 }],
+    ["Rawal Lake", { "x": 5539, "z": -1238, "dist": 3800, "az": 250, "tilt": 28 }],
+    ["Rawalpindi Cricket Stadium", { "x": 954, "z": 4709, "dist": 1600, "az": 30, "tilt": 32 }],
+    ["Saddar", { "x": -945, "z": 10921, "dist": 2800, "az": 10, "tilt": 36 }],
+    ["Islamabad International", { "x": -22182, "z": 16006, "dist": 3200, "az": 70, "tilt": 30 }],
+    ["Whole city", { "x": -2000, "z": 2000, "dist": 52000, "az": 20, "tilt": 52 }]
+  ],
+  "neighborhoods": [
+    ["F-6", 445, -4002],
+    ["F-7", -945, -2896],
+    ["F-8", -2800, -2200],
+    ["F-10", -5200, -1800],
+    ["G-6", 800, -2500],
+    ["G-8", -1800, -800],
+    ["G-9", -2797, 2852],
+    ["G-11", -4500, 1200],
+    ["Blue Area", -945, -2343],
+    ["Diplomatic Enclave", 1800, -4200],
+    ["Saidpur", -19, -5660],
+    ["Bahria Town", 5076, 15896],
+    ["Saddar", -945, 10921],
+    ["Chaklala", 3200, 8500],
+    ["I-8", -1200, 4200],
+    ["I-9", 800, 3800]
+  ],
+  "models": [
+    { "name": "Faisal Mosque", "x": -8403, "z": -3945, "r": 180, "h": 90, "credit": "OpenStreetMap contributors" },
+    { "name": "Pakistan Monument", "x": 343, "z": 66, "r": 80, "h": 37, "credit": "OpenStreetMap contributors" },
+    { "name": "Parliament House", "x": 2621, "z": -4554, "r": 120, "h": 40, "credit": "OpenStreetMap contributors" },
+    { "name": "Supreme Court of Pakistan", "x": 3094, "z": -3725, "r": 90, "h": 45, "credit": "OpenStreetMap contributors" },
+    { "name": "Aiwan-e-Sadr", "x": 2482, "z": -4742, "r": 100, "h": 28, "credit": "OpenStreetMap contributors" },
+    { "name": "Prime Minister House", "x": 2454, "z": -3758, "r": 80, "h": 22, "credit": "OpenStreetMap contributors" },
+    { "name": "The Centaurus", "x": -1436, "z": -1514, "r": 90, "h": 200, "credit": "OpenStreetMap contributors" },
+    { "name": "Rawalpindi Cricket Stadium", "x": 954, "z": 4709, "r": 140, "h": 25, "credit": "OpenStreetMap contributors" },
+    { "name": "Jinnah Convention Centre", "x": 983, "z": -854, "r": 100, "h": 28, "credit": "OpenStreetMap contributors" },
+    { "name": "Lok Virsa Museum", "x": 491, "z": 366, "r": 70, "h": 18, "credit": "OpenStreetMap contributors" },
+    { "name": "Pakistan National Council of the Arts", "x": 1187, "z": -1464, "r": 70, "h": 22, "credit": "OpenStreetMap contributors" },
+    { "name": "Daman-e-Koh", "x": -908, "z": -5019, "r": 120, "h": 12, "credit": "OpenStreetMap contributors" },
+    { "name": "Lake View Park", "x": 6008, "z": -2351, "r": 200, "h": 8, "credit": "OpenStreetMap contributors" },
+    { "name": "Saidpur Village", "x": -19, "z": -5660, "r": 90, "h": 14, "credit": "OpenStreetMap contributors" },
+    { "name": "Quaid-i-Azam University", "x": 6750, "z": -5901, "r": 180, "h": 25, "credit": "OpenStreetMap contributors" },
+    { "name": "NUST H-12", "x": -7343, "z": 5745, "r": 160, "h": 30, "credit": "OpenStreetMap contributors" },
+    { "name": "Islamabad International Airport", "x": -22182, "z": 16006, "r": 280, "h": 32, "credit": "OpenStreetMap contributors" },
+    { "name": "Giga Mall", "x": 6054, "z": 14785, "r": 140, "h": 45, "credit": "OpenStreetMap contributors" },
+    { "name": "Ayub National Park", "x": 1372, "z": 13732, "r": 220, "h": 10, "credit": "OpenStreetMap contributors" }
+  ],
+  "labels": {
+    "water": [
+      ["Rawal Lake", 5539, -1238, 18],
+      ["Nullah Lai", -500, 6000, 8]
+    ]
+  },
+  "showcase": {
+    "preview": "summer",
+    "light": 14.5,
+    "steps": [
+      {
+        "title": "Welcome to Living Islamabad",
+        "text": "The first city in Living Pakistan — a Spyder Solutions initiative. Buildings, hills and roads from open map data; every plane near the airport is real and moving now.",
+        "seconds": 10,
+        "ease": 3,
+        "pose": { "x": 400, "z": 200, "dist": 7600, "az": 210, "tilt": 28 },
+        "spin": 8,
+        "push": 0.85
+      },
+      {
+        "title": "Faisal Mosque",
+        "text": "At the foot of the Margalla Hills: one of the largest mosques in the world, its tent-like roof and four minarets facing the capital.",
+        "seconds": 10,
+        "ease": 4.5,
+        "pose": { "x": -8403, "z": -3945, "dist": 1100, "az": 150, "tilt": 26 },
+        "spin": 14,
+        "landmark": "Faisal Mosque"
+      },
+      {
+        "title": "Pakistan Monument",
+        "text": "Four petals for the provinces, set on Shakarparian overlooking the city.",
+        "seconds": 9,
+        "ease": 4,
+        "pose": { "x": 343, "z": 66, "dist": 900, "az": 200, "tilt": 28 },
+        "spin": 12,
+        "landmark": "Pakistan Monument"
+      },
+      {
+        "title": "Blue Area",
+        "text": "The commercial spine of Islamabad: offices, hotels and the Centaurus towers.",
+        "seconds": 9,
+        "ease": 4,
+        "pose": { "x": -945, "z": -2343, "dist": 1800, "az": 50, "tilt": 34 },
+        "spin": 10
+      },
+      {
+        "title": "Margalla and Daman-e-Koh",
+        "text": "The ridge north of the capital. Trails and viewpoints look back over the grid of sectors.",
+        "seconds": 10,
+        "ease": 4.5,
+        "pose": { "x": -908, "z": -5019, "dist": 2200, "az": 175, "tilt": 24 },
+        "spin": 12
+      },
+      {
+        "title": "Ride along a real plane",
+        "text": "Aircraft come from volunteer ADS-B receivers, with live altitude, speed and route. This one is flying near Islamabad International. Military, police, medical and privacy-flagged aircraft are left out.",
+        "seconds": 16,
+        "ease": 4.5,
+        "ride": true,
+        "kinds": ["aircraft"],
+        "near": [-22182, 16006],
+        "within": 16000,
+        "minAlt": 60,
+        "maxAlt": 2500,
+        "minSpeed": 40,
+        "dist": [760, 520],
+        "tilt": [15, 11],
+        "side": 28,
+        "swing": -36
+      },
+      {
+        "title": "Day into night",
+        "text": "The sun and shadows follow the real sky over Islamabad. This is a speeded-up summer sunset over the Monument and Blue Area.",
+        "seconds": 16,
+        "ease": 4,
+        "pose": { "x": 200, "z": -400, "dist": 4200, "az": 250, "tilt": 24 },
+        "spin": 10,
+        "light": 17.2,
+        "lightTo": 20.8
+      },
+      {
+        "title": "Living Islamabad",
+        "text": "Islamabad is the first Living Pakistan city. More cities follow. A product of Spyder Solutions — free open data, updated as it happens.",
+        "seconds": 9,
+        "ease": 3,
+        "pose": { "x": -2000, "z": 2000, "dist": 18000, "az": 30, "tilt": 46 },
+        "push": 1.2,
+        "light": 14.5
+      }
+    ]
+  },
+  "text": {
+    "picture": "Islamabad, the Margalla Hills and Rawalpindi as a 3D miniature — Living Pakistan by Spyder Solutions",
+    "welcome": "Planes near Islamabad International are live. Weather and air quality follow Open-Meteo for the city centre. OPIS METARs and city news are on. Transit shapes are baked from PakBus GTFS; live bus positions wait on a public GTFS-realtime feed. ",
+    "welcomeCoda": "{tap} a plane, a landmark, or the hills.",
+    "simulated": "",
+    "trafficNote": "ambient traffic simulated",
+    "legendSim": "ambient traffic, lit windows, some street lamps",
+    "about": "Living Islamabad is the first city in Living Pakistan, an initiative of Spyder Solutions (spydersolutions.pk). It is a live 3D miniature of Islamabad and Rawalpindi: planes overhead are real, the sun and weather follow the sky, air quality is modelled for the centre, and transit lines come from open schedules. Survey-grade building meshes and live Metrobus/CDA vehicles land when public feeds or Spyder field capture are available.",
+    "more": [
+      "Living Pakistan starts here in the capital and will grow city by city — Lahore and Karachi are next on the pack list.",
+      "Spyder Solutions builds GeoAI, drone & LiDAR survey and digital twins across Pakistan. This map is the public living twin of that work.",
+      "Named landmarks open as cards when you click them. Detailed photogrammetry meshes for Faisal Mosque and other monuments can replace extruded footprints when Spyder surveys are published into the bake."
+    ],
+    "layers": {
+      "rail": "Metrobus and rail lines",
+      "bus": "CDA and city buses",
+      "sea": "Boats (not used here)",
+      "stations": "Transit stations",
+      "buoys": "River gauges",
+      "bikes": "Bikeshare",
+      "community": "Local news"
+    },
+    "omitLayers": [
+      "sea", "buoys", "bikes", "crashes", "meetings", "commuter", "transitalerts",
+      "groundwater", "marine", "cameras", "roads", "construction", "ev", "counters",
+      "art", "outages", "infra", "311", "safety"
+    ],
+    "omitSources": [
+      "odin-power-outages", "pireps", "tsa-waits",
+      "openwaters", "aisstream", "aishub",
+      "usgs-water", "nwps", "nws-civil-alerts", "fema-ipaws-archive",
+      "climate-normals", "cocorahs", "airnow-sites", "nps-events",
+      "amtrak", "afdc-ev", "open-charge-map", "phenocam", "usa-npn",
+      "tsunami", "faa-nas", "faa-atis", "faa-tfr", "launch-library"
+    ],
+    "searchHint": "Try \"Faisal Mosque\", \"OPIS\", \"ISB\", \"Centaurus\" or \"Blue Area\".",
+    "credits": [
+      "A ", ["Spyder Solutions", "https://spydersolutions.pk"], " product — Living Pakistan. City form: ",
+      ["OpenStreetMap contributors", "https://www.openstreetmap.org/copyright"],
+      " (ODbL). Buildings and water: ", ["Overture Maps Foundation", "https://overturemaps.org/"],
+      ". Terrain: ", ["Mapzen Terrarium / AWS Open Data", "https://github.com/tilezen/joerd"],
+      ". Aircraft: ", ["adsb.lol", "https://adsb.lol/"], " (ODbL). Weather & air quality: ",
+      ["Open-Meteo", "https://open-meteo.com/"], " (", ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
+      "). METARs: ", ["aviationweather.gov", "https://aviationweather.gov/"],
+      ". Transit schedules: ", ["PakBus", "https://pakbus.app/data"], " (non-commercial terms; see DATA_LICENSES.md)."
+    ],
+    "standing": "Living Pakistan is a Spyder Solutions initiative. Not affiliated with or endorsed by CDA, PMD, CAA Pakistan, or any data provider. Not for navigation, safety, or travel decisions. Built on the Living Boston / Living DC engine."
+  },
+  "home": "https://spydersolutions.pk",
+  "repo": "https://github.com/spyderps05/countryreplica",
+  "by": {
+    "name": "Living Pakistan",
+    "url": "https://spydersolutions.pk",
+    "mark": "/spyder-monogram.svg",
+    "of": { "name": "Spyder Solutions", "url": "https://spydersolutions.pk" }
+  }
+}

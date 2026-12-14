@@ -1,0 +1,141 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 400 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #0f0d0b;
+      font-family: "Archivo", sans-serif;
+    }
+    #c07-video {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1920px;
+      height: 1080px;
+      object-fit: cover;
+    }
+    .c07-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        0deg,
+        rgba(15, 13, 11, 0.86) 0%,
+        rgba(15, 13, 11, 0.12) 34%,
+        rgba(15, 13, 11, 0) 65%
+      );
+      pointer-events: none;
+    }
+    .c07-ephem {
+      position: absolute;
+      left: 112px;
+      top: 96px;
+      background: rgba(15, 13, 11, 0.9);
+      padding: 18px 28px;
+      border-left: 4px solid #ea8a3c;
+    }
+    .c07-ephem-txt {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      color: #f5eee4;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+    }
+    .c07-track {
+      width: 520px;
+      height: 4px;
+      background: rgba(245, 238, 228, 0.2);
+      overflow: hidden;
+    }
+    #c07-fill {
+      width: 100%;
+      height: 100%;
+      background: #ea8a3c;
+      transform-origin: left center;
+    }
+    .c07-copy-wrap {
+      position: absolute;
+      left: 112px;
+      bottom: 112px;
+      width: 1240px;
+      border-left: 4px solid #ea8a3c;
+      padding-left: 32px;
+    }
+    .c07-h2 {
+      font-size: 68px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f5eee4;
+      line-height: 1.06;
+    }
+    .c07-h2 span {
+      color: #ea8a3c;
+    }
+    .c07-sub {
+      margin-top: 14px;
+      font-size: 30px;
+      color: rgba(245, 238, 228, 0.84);
+    }
+  </style>
+
+  <div id="root" data-composition-id="c07-solar-payoff" data-width="1920" data-height="1080">
+    <video
+      id="c07-video"
+      class="clip"
+      src="assets/footage/clip_sunset_day_to_night.mp4"
+      data-start="0"
+      data-duration="10.5"
+      muted
+      playsinline
+    ></video>
+
+    <div class="c07-scrim" data-layout-ignore></div>
+
+    <div id="c07-ephem" class="c07-ephem">
+      <div class="c07-ephem-txt">SOLAR EPHEMERIS · GOLDEN HOUR TO NIGHT</div>
+      <div class="c07-track">
+        <div id="c07-fill"></div>
+      </div>
+    </div>
+
+    <div class="c07-copy-wrap">
+      <div id="c07-copy-a" class="clip" data-start="0.8" data-duration="4.3">
+        <h2 class="c07-h2">From golden hour...</h2>
+        <div class="c07-sub">Dynamic sun paths, real-time shadow casting &amp; terrain relief</div>
+      </div>
+      <div id="c07-copy-b" class="clip" data-start="5.1" data-duration="5.3">
+        <h2 class="c07-h2">...to an illuminated <span>living city.</span></h2>
+        <div class="c07-sub">Night urban illumination across every sector &amp; arterial corridor</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#c07-ephem", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.15);
+    tl.fromTo("#c07-fill", { scaleX: 0 }, { scaleX: 1, duration: 9.8, ease: "none" }, 0.3);
+
+    tl.fromTo("#c07-copy-a", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 0.85);
+    tl.fromTo("#c07-copy-a", { opacity: 1, filter: "blur(0px)" }, { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in", immediateRender: false }, 4.8);
+
+    tl.fromTo("#c07-copy-b", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.35, ease: "power4.out" }, 5.15);
+
+    window.__timelines = window.__timelines || {};
+    window.__timelines["c07-solar-payoff"] = tl;
+  </script>
+</template>
